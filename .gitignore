@@ -5,6 +5,9 @@ build/
 dist/
 wheels/
 *.egg-info
+*.pyc
+chroma_db/
+.env
 
 # Virtual environments
 .venv
