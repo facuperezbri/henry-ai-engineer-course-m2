@@ -1,0 +1,19 @@
+"""Re-exports de constantes compartidas."""
+
+from .rag import (
+    COLLECTION_FAQ_CHUNKS,
+    DEFAULT_CHUNK_OVERLAP,
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_LLM_MODEL,
+    DEFAULT_TOP_K,
+)
+
+__all__ = [
+    "COLLECTION_FAQ_CHUNKS",
+    "DEFAULT_CHUNK_OVERLAP",
+    "DEFAULT_CHUNK_SIZE",
+    "DEFAULT_EMBEDDING_MODEL",
+    "DEFAULT_LLM_MODEL",
+    "DEFAULT_TOP_K",
+]
