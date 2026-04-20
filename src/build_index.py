@@ -18,6 +18,7 @@ Decisiones técnicas:
 """
 
 import os
+import sys
 from pathlib import Path
 from typing import cast
 from dotenv import load_dotenv
@@ -25,19 +26,43 @@ from chromadb.api.types import Embedding
 from chromadb.errors import NotFoundError
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from openai import AuthenticationError
 import chromadb
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from constants import (
+    COLLECTION_FAQ_CHUNKS,
+    DEFAULT_CHUNK_OVERLAP,
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_EMBEDDING_MODEL,
+)
 from logger import get_logger, console
 
-ROOT = Path(__file__).parent.parent
 load_dotenv(ROOT / ".env")
 log = get_logger(__name__)
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
-CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "400"))
-CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "50"))
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", str(DEFAULT_CHUNK_SIZE)))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", str(DEFAULT_CHUNK_OVERLAP)))
 
 DATA_DIR = ROOT / "data"
 CHROMA_DIR = ROOT / "chroma_db"
+INVALID_API_KEYS = {"", "your-key-here", "your-key*here", "changeme"}
+
+
+def has_valid_openai_key() -> bool:
+    """Valida que OPENAI_API_KEY exista y no sea placeholder."""
+    key = os.getenv("OPENAI_API_KEY", "").strip()
+    if key and key.lower() not in INVALID_API_KEYS:
+        return True
+
+    log.error("OPENAI_API_KEY no está configurada correctamente.")
+    log.error("Copiá .env.example a .env y reemplazá OPENAI_API_KEY con una key real.")
+    log.error("Luego ejecutá: python src/build_index.py")
+    return False
 
 
 def load_document(path: Path) -> str:
@@ -68,7 +93,11 @@ def generate_embeddings(chunks: list[dict[str, str]]) -> list[Embedding]:
     """Etapa 3: Genera embeddings con OpenAI para cada chunk."""
     embedder = OpenAIEmbeddings(model=EMBEDDING_MODEL)
     texts = [c["text"] for c in chunks]
-    embeddings = cast(list[Embedding], embedder.embed_documents(texts))
+    try:
+        embeddings = cast(list[Embedding], embedder.embed_documents(texts))
+    except AuthenticationError:
+        log.error("OpenAI rechazó la autenticación (401). Revisá OPENAI_API_KEY en .env.")
+        raise
     log.info("[3/4] %d embeddings (%d dims)",
              len(embeddings), len(embeddings[0]))
     return embeddings
@@ -79,12 +108,12 @@ def store_in_chromadb(chunks: list[dict[str, str]], embeddings: list[Embedding])
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 
     try:
-        client.delete_collection("faq_chunks")
+        client.delete_collection(COLLECTION_FAQ_CHUNKS)
     except NotFoundError:
         pass
 
     collection = client.create_collection(
-        name="faq_chunks",
+        name=COLLECTION_FAQ_CHUNKS,
         metadata={"hnsw:space": "cosine"},
     )
 
@@ -102,6 +131,9 @@ def store_in_chromadb(chunks: list[dict[str, str]], embeddings: list[Embedding])
 
 def main():
     """Ejecuta el pipeline completo de indexación."""
+    if not has_valid_openai_key():
+        return
+
     doc_path = DATA_DIR / "faq_document.md"
 
     if not doc_path.exists():
