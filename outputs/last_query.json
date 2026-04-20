@@ -1,0 +1,25 @@
+{
+  "user_question": "Cual es la política de vacaciones?",
+  "system_answer": "La política de vacaciones establece que los empleados con menos de 5 años tienen derecho a 15 días hábiles anuales, mientras que los empleados con más de 5 años tienen derecho a 20 días hábiles. Las vacaciones deben solicitarse con al menos 2 semanas de anticipación.",
+  "chunks_related": [
+    {
+      "id": "chunk_5",
+      "text": "### 2.3 Vacaciones\n\n- 15 días hábiles anuales para empleados con menos de 5 años.\n- 20 días hábiles para empleados con más de 5 años.\n- Las vacaciones deben solicitarse con al menos 2 semanas de anticipación.\n\n### 2.4 Licencias",
+      "similarity": 0.6549
+    },
+    {
+      "id": "chunk_4",
+      "text": "### 2.2 Modalidad de Trabajo\n\n- Remoto: permitido para todos los roles técnicos.\n- Híbrido: opcional para empleados en ciudades con oficinas.\n- Presencial: requerido solo para ciertos roles administrativos.\n\n### 2.3 Vacaciones",
+      "similarity": 0.5415
+    },
+    {
+      "id": "chunk_6",
+      "text": "### 2.4 Licencias\n\n- Enfermedad: sin límite estricto, sujeto a certificación médica.\n- Paternidad: 10 días corridos.\n- Maternidad: 90 días corridos.\n- Licencias especiales: evaluadas caso por caso.\n\n### 2.5 Evaluaciones de Desempeño\n\nSe realizan cada 6 meses e incluyen:\n\n- Autoevaluación\n- Evaluación del manager\n- Feedback 360 (opcional)\n\n---\n\n## 3. Beneficios\n\n### 3.1 Salud",
+      "similarity": 0.4262
+    }
+  ],
+  "evaluation": {
+    "score": 10,
+    "reason": "La respuesta es completamente relevante, utiliza información de los chunks y cubre la pregunta de manera exhaustiva."
+  }
+}

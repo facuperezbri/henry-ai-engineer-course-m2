@@ -1,0 +1,77 @@
+[
+  {
+    "user_question": "¿Cuál es la política de vacaciones?",
+    "system_answer": "La política de vacaciones establece que los empleados con menos de 5 años tienen derecho a 15 días hábiles anuales, mientras que los empleados con más de 5 años tienen derecho a 20 días hábiles. Además, las vacaciones deben solicitarse con al menos 2 semanas de anticipación.",
+    "chunks_related": [
+      {
+        "id": "chunk_5",
+        "text": "### 2.3 Vacaciones\n\n- 15 días hábiles anuales para empleados con menos de 5 años.\n- 20 días hábiles para empleados con más de 5 años.\n- Las vacaciones deben solicitarse con al menos 2 semanas de anticipación.\n\n### 2.4 Licencias",
+        "similarity": 0.6497
+      },
+      {
+        "id": "chunk_4",
+        "text": "### 2.2 Modalidad de Trabajo\n\n- Remoto: permitido para todos los roles técnicos.\n- Híbrido: opcional para empleados en ciudades con oficinas.\n- Presencial: requerido solo para ciertos roles administrativos.\n\n### 2.3 Vacaciones",
+        "similarity": 0.5337
+      },
+      {
+        "id": "chunk_6",
+        "text": "### 2.4 Licencias\n\n- Enfermedad: sin límite estricto, sujeto a certificación médica.\n- Paternidad: 10 días corridos.\n- Maternidad: 90 días corridos.\n- Licencias especiales: evaluadas caso por caso.\n\n### 2.5 Evaluaciones de Desempeño\n\nSe realizan cada 6 meses e incluyen:\n\n- Autoevaluación\n- Evaluación del manager\n- Feedback 360 (opcional)\n\n---\n\n## 3. Beneficios\n\n### 3.1 Salud",
+        "similarity": 0.4172
+      }
+    ],
+    "evaluation": {
+      "score": 10,
+      "reason": "La respuesta es completamente relevante, utiliza información de los chunks y cubre la pregunta de manera exhaustiva."
+    }
+  },
+  {
+    "user_question": "¿Cómo puedo reportar un problema técnico?",
+    "system_answer": "No puedo responder esa pregunta.",
+    "chunks_related": [
+      {
+        "id": "chunk_25",
+        "text": "Acciones sugeridas:\n\n- Confirmar estado de la conexión a internet.\n- Validar si hay filtros excesivamente amplios.\n- Revisar incidentes abiertos en la página de estado.\n- Consultar al equipo técnico para análisis de performance.\n\n### 14.3 No recibo webhooks\n\nChecklist de diagnóstico:",
+        "similarity": 0.4857
+      },
+      {
+        "id": "chunk_23",
+        "text": "### 13.4 Reembolsos\n\nLos reembolsos se evalúan según el tipo de plan y el tiempo transcurrido desde la contratación. En general, no se realizan devoluciones parciales por periodos ya consumidos, salvo excepciones aprobadas por el equipo de Customer Success.\n\n---\n\n## 14. Troubleshooting y Preguntas Operativas\n\n### 14.1 No puedo iniciar sesión\n\nPasos recomendados:",
+        "similarity": 0.4246
+      },
+      {
+        "id": "chunk_24",
+        "text": "Pasos recomendados:\n\n1. Verificar usuario y contraseña.\n2. Revisar si hay bloqueo por intentos fallidos.\n3. Confirmar recepción del código MFA si está habilitado.\n4. Restablecer contraseña desde “Forgot Password”.\n5. Contactar soporte si el problema continúa.\n\n### 14.2 El dashboard carga lento\n\nAcciones sugeridas:",
+        "similarity": 0.4099
+      }
+    ],
+    "evaluation": {
+      "score": 1,
+      "reason": "La respuesta no utiliza información de los chunks recuperados y no aborda la pregunta."
+    }
+  },
+  {
+    "user_question": "¿Qué beneficios tiene la empresa para empleados remotos?",
+    "system_answer": "Los beneficios para empleados remotos incluyen:\n\n- Cobertura médica premium para empleado y grupo familiar.\n- Acceso a programas de bienestar mental.\n- Presupuesto anual de USD 1000 para cursos.\n- Acceso a plataformas como Udemy y Coursera.\n- Laptop provista por la empresa.\n- Bono único para home office.",
+    "chunks_related": [
+      {
+        "id": "chunk_4",
+        "text": "### 2.2 Modalidad de Trabajo\n\n- Remoto: permitido para todos los roles técnicos.\n- Híbrido: opcional para empleados en ciudades con oficinas.\n- Presencial: requerido solo para ciertos roles administrativos.\n\n### 2.3 Vacaciones",
+        "similarity": 0.5999
+      },
+      {
+        "id": "chunk_7",
+        "text": "---\n\n## 3. Beneficios\n\n### 3.1 Salud\n\n- Cobertura médica premium para empleado y grupo familiar.\n- Acceso a programas de bienestar mental.\n\n### 3.2 Educación\n\n- Presupuesto anual de USD 1000 para cursos.\n- Acceso a plataformas como Udemy y Coursera.\n\n### 3.3 Equipamiento\n\n- Laptop provista por la empresa.\n- Bono único para home office.\n\n### 3.4 Compensación",
+        "similarity": 0.5912
+      },
+      {
+        "id": "chunk_6",
+        "text": "### 2.4 Licencias\n\n- Enfermedad: sin límite estricto, sujeto a certificación médica.\n- Paternidad: 10 días corridos.\n- Maternidad: 90 días corridos.\n- Licencias especiales: evaluadas caso por caso.\n\n### 2.5 Evaluaciones de Desempeño\n\nSe realizan cada 6 meses e incluyen:\n\n- Autoevaluación\n- Evaluación del manager\n- Feedback 360 (opcional)\n\n---\n\n## 3. Beneficios\n\n### 3.1 Salud",
+        "similarity": 0.5068
+      }
+    ],
+    "evaluation": {
+      "score": 8,
+      "reason": "La respuesta es relevante y utiliza información de los chunks, pero no menciona la modalidad de trabajo remoto."
+    }
+  }
+]
