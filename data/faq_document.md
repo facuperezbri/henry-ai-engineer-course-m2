@@ -219,4 +219,106 @@ Eventos disponibles:
 
 Este documento está diseñado para ser utilizado como base de conocimiento. Se recomienda mantenerlo actualizado y expandirlo con nuevos casos de uso, errores comunes y mejoras del sistema.
 
+---
+
+## 12. Onboarding de Nuevos Empleados
+
+### 12.1 Primer Día
+
+Durante el primer día, el nuevo ingreso recibe acceso al correo corporativo, al gestor de tareas, al repositorio de código y a las plataformas de comunicación interna. También se agenda una reunión de bienvenida con RRHH y con el líder técnico o funcional del equipo.
+
+### 12.2 Primera Semana
+
+Objetivos esperados en la primera semana:
+
+- Conocer el producto y sus módulos principales.
+- Revisar documentación técnica y políticas internas.
+- Configurar entorno local de desarrollo.
+- Completar una tarea guiada de baja complejidad.
+
+El líder de equipo debe validar que el onboarding avance según lo previsto y resolver bloqueos tempranos para reducir el tiempo hasta la primera contribución productiva.
+
+### 12.3 Primer Mes
+
+Durante el primer mes se espera que el empleado participe en planning, daily y retrospectivas, además de tomar ownership de tickets pequeños o medianos. Al cierre del mes se realiza una revisión de adaptación para identificar fortalezas, oportunidades de mejora y necesidades de capacitación.
+
+---
+
+## 13. Facturación y Suscripciones
+
+### 13.1 Planes Disponibles
+
+TechNova ofrece tres planes comerciales:
+
+- Plan Starter: orientado a equipos pequeños con funcionalidades esenciales.
+- Plan Growth: pensado para empresas medianas con necesidad de automatización.
+- Plan Enterprise: diseñado para organizaciones grandes con requerimientos avanzados de seguridad, auditoría y soporte dedicado.
+
+### 13.2 Ciclo de Facturación
+
+La facturación puede ser mensual o anual. La opción anual incluye descuento y prioridad en soporte técnico. Las facturas se emiten automáticamente al inicio de cada ciclo y se envían al correo administrativo configurado en la cuenta.
+
+### 13.3 Gestión de Pagos Fallidos
+
+Cuando un pago falla, se activa un proceso de reintento automático. Si el problema persiste, se notifica al cliente y se otorga una ventana de gracia limitada para regularizar el cobro. Finalizado ese plazo, algunas funcionalidades pueden quedar restringidas hasta que se confirme el pago.
+
+### 13.4 Reembolsos
+
+Los reembolsos se evalúan según el tipo de plan y el tiempo transcurrido desde la contratación. En general, no se realizan devoluciones parciales por periodos ya consumidos, salvo excepciones aprobadas por el equipo de Customer Success.
+
+---
+
+## 14. Troubleshooting y Preguntas Operativas
+
+### 14.1 No puedo iniciar sesión
+
+Pasos recomendados:
+
+1. Verificar usuario y contraseña.
+2. Revisar si hay bloqueo por intentos fallidos.
+3. Confirmar recepción del código MFA si está habilitado.
+4. Restablecer contraseña desde “Forgot Password”.
+5. Contactar soporte si el problema continúa.
+
+### 14.2 El dashboard carga lento
+
+Acciones sugeridas:
+
+- Confirmar estado de la conexión a internet.
+- Validar si hay filtros excesivamente amplios.
+- Revisar incidentes abiertos en la página de estado.
+- Consultar al equipo técnico para análisis de performance.
+
+### 14.3 No recibo webhooks
+
+Checklist de diagnóstico:
+
+- Verificar que la URL de destino esté activa y responda código 2xx.
+- Confirmar que el evento esté suscripto en la configuración.
+- Revisar logs de entrega y posibles reintentos fallidos.
+- Asegurar que no haya bloqueos por firewall o rate limits.
+
+### 14.4 Error 401 en la API
+
+Causas frecuentes:
+
+- Token expirado.
+- Token mal formado.
+- Falta de permisos del rol asociado.
+
+Solución recomendada: refrescar token, validar scopes y revisar configuración de autorización del cliente.
+
+---
+
+## 15. Glosario Rápido
+
+- Tenant: espacio aislado de datos para cada cliente.
+- SLA: acuerdo de nivel de servicio con tiempos de respuesta comprometidos.
+- CI/CD: integración y despliegue continuos automatizados.
+- MFA: autenticación multifactor para mayor seguridad.
+- Webhook: notificación HTTP enviada por evento.
+- Post-mortem: análisis posterior a incidentes para prevenir recurrencias.
+
+Este glosario permite estandarizar términos y mejorar la comprensión entre equipos técnicos, operativos y de negocio.
+
 Fin del documento.
